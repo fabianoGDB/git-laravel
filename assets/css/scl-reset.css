@@ -1,0 +1,91 @@
+/* ══════════════════════════════════════════════════════════════
+   SCL Reset — Simply Component Library
+   Reset básico, box-sizing universal, tipografia base, scroll suave
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── Reset Básico ── */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ── Scroll Suave ── */
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+/* ── Tipografia Base ── */
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #1e293b;
+    background-color: #f8fafc;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Headings ── */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    line-height: 1.3;
+    color: #0f172a;
+    margin-bottom: 0.5rem;
+}
+
+h1 { font-size: 1.875rem; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.25rem; }
+h4 { font-size: 1.125rem; }
+
+/* ── Links ── */
+a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* ── Imagens ── */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ── Listas ── */
+ul, ol {
+    list-style: none;
+}
+
+/* ── Tabelas ── */
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+/* ── Formulários ── */
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* ── Texto selecionado ── */
+::selection {
+    background-color: #2563eb;
+    color: #ffffff;
+}

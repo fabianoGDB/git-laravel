@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SCL - Documentação</title>
+<style>
+  :root {
+    --bg: #1e1e1e;
+    --surface: #252526;
+    --surface-hover: #2a2d2e;
+    --border: #3c3c3c;
+    --text: #cccccc;
+    --text-muted: #888888;
+    --primary: #569cd6;
+    --primary-hover: #6cb0e0;
+    --accent: #4ec9b0;
+    --warning: #dcdcaa;
+    --danger: #f44747;
+    --success: #6a9955;
+    --string: #ce9178;
+    --radius: 6px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 0;
+  }
+
+  /* ── Header ── */
+  .doc-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 1.5rem 2rem;
+  }
+  .doc-header h1 {
+    font-size: 1.5rem;
+    color: var(--primary);
+    margin-bottom: 0.25rem;
+  }
+  .doc-header p { color: var(--text-muted); font-size: 0.875rem; }
+
+  /* ── Tabs ── */
+  .tabs {
+    display: flex;
+    background: var(--surface);
+    border-bottom: 2px solid var(--border);
+    padding: 0 1rem;
+    overflow-x: auto;
+    gap: 0;
+  }
+  .tab-btn {
+    padding: 0.75rem 1.25rem;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+  }
+
+  /* ── Content ── */
+  .content { padding: 2rem; max-width: 1000px; }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  h2 { color: var(--primary); font-size: 1.375rem; margin: 2rem 0 1rem 0; }
+  h2:first-child { margin-top: 0; }
+  h3 { color: var(--accent); font-size: 1.125rem; margin: 1.5rem 0 0.75rem 0; }
+  h4 { color: var(--warning); font-size: 1rem; margin: 1rem 0 0.5rem 0; }
+
+  p { margin-bottom: 0.75rem; }
+
+  /* ── Code ── */
+  .code-block {
+    position: relative;
+    background: #1a1a1a;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin: 0.75rem 0;
+    overflow: hidden;
+  }
+  .code-block-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    background: #2d2d2d;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+  .copy-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 0.2rem 0.6rem;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 0.75rem;
+    transition: all 0.2s;
+  }
+  .copy-btn:hover {
+    background: var(--surface-hover);
+    color: var(--text);
+  }
+  pre {
+    padding: 1rem;
+    overflow-x: auto;
+    font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    white-space: pre;
+  }
+  code {
+    font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
+    font-size: 0.8125rem;
+  }
+  p code, li code, td code {
+    background: #2d2d2d;
+    padding: 0.15rem 0.4rem;
+    border-radius: 3px;
+    color: var(--string);
+  }
+
+  /* ── Tables ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.75rem 0;
+    font-size: 0.875rem;
+  }
+  th, td {
+    padding: 0.625rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  th { background: var(--surface); color: var(--primary); font-weight: 600; }
+  tr:hover { background: var(--surface-hover); }
+
+  /* ── Lists ── */
+  ul, ol { padding-left: 1.5rem; margin-bottom: 0.75rem; }
+  li { margin-bottom: 0.25rem; list-style: disc; }
+  ol li { list-style: decimal; }
+
+  /* ── Alerts ── */
+  .doc-tip {
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius);
+    margin: 0.75rem 0;
+    border-left: 3px solid;
+    font-size: 0.875rem;
+  }
+  .doc-tip.info { background: #1a2a3a; border-color: var(--primary); }
+  .doc-tip.success { background: #1a2a1a; border-color: var(--success); }
+  .doc-tip.warning { background: #2a2a1a; border-color: var(--warning); }
+  .doc-tip.danger { background: #2a1a1a; border-color: var(--danger); }
+
+  /* ── Steps ── */
+  .step {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem 1.25rem;
+    margin: 0.75rem 0;
+  }
+  .step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    background: var(--primary);
+    color: #fff;
+    border-radius: 50%;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    margin-right: 0.5rem;
+  }
+
+  /* ── Separator ── */
+  hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 2rem 0;
+  }
+
+  /* ── Component Preview ── */
+  .preview-box {
+    background: #ffffff;
+    color: #1e293b;
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin: 0.75rem 0;
+    border: 1px solid #e2e8f0;
+  }
+  .preview-box .btn-demo {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-right: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+  .preview-box .btn-primary-demo { background: #2563eb; color: #fff; }
+  .preview-box .btn-secondary-demo { background: #64748b; color: #fff; }
+  .preview-box .btn-danger-demo { background: #dc2626; color: #fff; }
+  .preview-box .btn-outline-demo { background: transparent; color: #64748b; border-color: #e2e8f0; }
+  .preview-box .badge-demo {
+    display: inline-flex;
+    padding: 0.2rem 0.6rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: 50px;
+    margin-right: 0.5rem;
+  }
+  .preview-box .badge-success-demo { background: #dcfce7; color: #166534; }
+  .preview-box .badge-danger-demo { background: #fee2e2; color: #991b1b; }
+  .preview-box .badge-warning-demo { background: #fef3c7; color: #92400e; }
+  .preview-box .badge-info-demo { background: #cffafe; color: #155e75; }
+  .preview-box .alert-demo {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+    border: 1px solid;
+  }
+  .preview-box .alert-success-demo { background: #f0fdf4; color: #166534; border-color: #bbf7d0; }
+  .preview-box .alert-danger-demo { background: #fef2f2; color: #991b1b; border-color: #fecaca; }
+</style>
+</head>
+<body>
+
+<div class="doc-header">
+  <h1>🧩 Simply Component Library</h1>
+  <p>Kit de sobrevivência Laravel 10 — v1.0.0 | 38 snippets | 5 assets | Documentação completa</p>
+</div>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('inicio')">🏠 Início</button>
+  <button class="tab-btn" onclick="switchTab('snippets')">🧩 Snippets</button>
+  <button class="tab-btn" onclick="switchTab('componentes')">🎨 Componentes</button>
+  <button class="tab-btn" onclick="switchTab('banco')">🗄️ Banco de Dados</button>
+  <button class="tab-btn" onclick="switchTab('crud')">📘 Tutorial CRUD</button>
+  <button class="tab-btn" onclick="switchTab('blueprints')">🧭 Blueprints</button>
+  <button class="tab-btn" onclick="switchTab('troubleshooting')">🛠️ Troubleshooting</button>
+</div>
+
+<div class="content">
+
+<!-- ════════════════════════════════════════════════════════════
+     ABA: INÍCIO
+     ════════════════════════════════════════════════════════════ -->
+<div id="tab-inicio" class="tab-content active">
+  <h2>Bem-vindo à Simply Component Library</h2>
+  <p>Extensão VS Code criada para cenários de concurso/prova prática onde você tem <strong>no máximo 3 horas</strong> para entregar uma aplicação Laravel 10 completa.</p>
+
+  <div class="doc-tip info">
+    <strong>💡 Dica:</strong> Use os snippets para gerar código funcional imediatamente. Sem ajustes, sem dependências extras.
+  </div>
+
+  <h3>O que está incluído</h3>
+  <table>
+    <tr><th>Recurso</th><th>Qtd</th><th>Descrição</th></tr>
+    <tr><td>Snippets Blade</td><td>24</td><td>Layout, navbar, tabelas, forms, campos, auth, badges</td></tr>
+    <tr><td>Snippets PHP</td><td>10</td><td>Model, controller, requests, policy, middleware, routes</td></tr>
+    <tr><td>Snippets JS</td><td>2</td><td>Confirm delete, auto-close alerts</td></tr>
+    <tr><td>Snippets CSS</td><td>2</td><td>Custom vars, custom component</td></tr>
+    <tr><td>Assets CSS</td><td>4</td><td>Reset, layout, components, utilities</td></tr>
+    <tr><td>Assets JS</td><td>1</td><td>Funções prontas para interação</td></tr>
+  </table>
+
+  <h3>Instalação Rápida</h3>
+  <div class="step">
+    <span class="step-number">1</span>
+    <strong>Empacotar:</strong> <code>vsce package</code> na pasta da extensão
+  </div>
+  <div class="step">
+    <span class="step-number">2</span>
+    <strong>Instalar:</strong> <code>code --install-extension simply-component-library-1.0.0.vsix</code>
+  </div>
+  <div class="step">
+    <span class="step-number">3</span>
+    <strong>Copiar assets:</strong> Copie <code>assets/css/*</code> e <code>assets/js/*</code> para <code>public/</code> do Laravel
+  </div>
+
+  <h3>Como usar snippets</h3>
+  <ol>
+    <li>Abra um arquivo <code>.blade.php</code>, <code>.php</code>, <code>.js</code> ou <code>.css</code></li>
+    <li>Digite o prefixo (ex: <code>scl-layout</code>)</li>
+    <li>Pressione <code>Tab</code> para expandir</li>
+    <li>Use <code>Tab</code> para navegar entre campos editáveis</li>
+    <li>Preencha os valores — pronto!</li>
+  </ol>
+
+  <h3>Fluxo de Trabalho Recomendado (3h)</h3>
+  <table>
+    <tr><th>Fase</th><th>Tempo</th><th>O que fazer</th></tr>
+    <tr><td>1. Setup</td><td>15 min</td><td>Laravel + Breeze + .env + copiar assets</td></tr>
+    <tr><td>2. Layout</td><td>15 min</td><td>scl-layout + scl-navbar + scl-footer + scl-alert</td></tr>
+    <tr><td>3. Banco</td><td>20 min</td><td>Migrations + seeder</td></tr>
+    <tr><td>4. Backend</td><td>30 min/CRUD</td><td>Model + Controller + Requests + Policy</td></tr>
+    <tr><td>5. Frontend</td><td>20 min/CRUD</td><td>Index + Create + Edit views</td></tr>
+    <tr><td>6. Rotas</td><td>10 min</td><td>Middleware + Routes</td></tr>
+    <tr><td>7. Dashboard</td><td>15 min</td><td>DashboardController + view</td></tr>
+    <tr><td>8. Testes</td><td>15 min</td><td>Testar fluxo completo</td></tr>
+  </table>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════
+     ABA: SNIPPETS
+     ════════════════════════════════════════════════════════════ -->
+<div id="tab-snippets" class="tab-content">
+  <h2>Catálogo Completo de Snippets</h2>
+
+  <h3>Blade — 24 snippets</h3>
+  <h4>Estrutura</h4>
+  <table>
+    <tr><th>Prefixo</th><th>Descrição</th></tr>
+    <tr><td><code>scl-layout</code></td><td>Layout base com navbar, footer, assets CSS/JS, @yield('content')</td></tr>
+    <tr><td><code>scl-navbar</code></td><td>Navbar com logo, links, @auth/@guest</td></tr>
+    <tr><td><code>scl-footer</code></td><td>Footer com ano dinâmico</td></tr>
+    <tr><td><code>scl-page-header</code></td><td>Header com título e botão de ação</td></tr>
+    <tr><td><code>scl-dashboard</code></td><td>Grid de 4 stat cards</td></tr>
+    <tr><td><code>scl-card</code></td><td>Card com header, body, footer</td></tr>
+  </table>
+
+  <h4>Dados e Listagem</h4>
+  <table>
+    <tr><th>Prefixo</th><th>Descrição</th></tr>
+    <tr><td><code>scl-table</code></td><td>Tabela com @forelse, empty state e ações</td></tr>
+    <tr><td><code>scl-filter</code></td><td>Filtro com busca, select, botão filtrar/limpar</td></tr>
+    <tr><td><code>scl-pagination</code></td><td>Paginação com contador de registros</td></tr>
+    <tr><td><code>scl-empty-state</code></td><td>Linha de tabela vazia</td></tr>
+  </table>
+
+  <h4>Formulários</h4>
+  <table>
+    <tr><th>Prefixo</th><th>Descrição</th></tr>
+    <tr><td><code>scl-form-create</code></td><td>Form de criação com @csrf, grid, botões</td></tr>
+    <tr><td><code>scl-form-edit</code></td><td>Form de edição com @csrf, @method('PUT')</td></tr>
+    <tr><td><code>scl-field-text</code></td><td>Input text com label, old(), @error</td></tr>
+    <tr><td><code>scl-field-email</code></td><td>Input email com validação</td></tr>
+    <tr><td><code>scl-field-password</code></td><td>Input password com @error</td></tr>
+    <tr><td><code>scl-field-number</code></td><td>Input number com validação</td></tr>
+    <tr><td><code>scl-field-textarea</code></td><td>Textarea com validação</td></tr>
+    <tr><td><code>scl-field-select</code></td><td>Select com @foreach e old()</td></tr>
+    <tr><td><code>scl-field-date</code></td><td>Input date com validação</td></tr>
+  </table>
+
+  <h4>Feedback e Autorização</h4>
+  <table>
+    <tr><th>Prefixo</th><th>Descrição</th></tr>
+    <tr><td><code>scl-alert</code></td><td>Alertas flash success/error com fechar</td></tr>
+    <tr><td><code>scl-badge</code></td><td>Badge de status com cores condicionais</td></tr>
+    <tr><td><code>scl-can-edit</code></td><td>Botão editar com @can('update')</td></tr>
+    <tr><td><code>scl-can-delete</code></td><td>Form exclusão com @can('delete')</td></tr>
+    <tr><td><code>scl-auth-check</code></td><td>Bloco @auth/@guest condicional</td></tr>
+  </table>
+
+  <hr>
+
+  <h3>PHP — 10 snippets</h3>
+  <table>
+    <tr><th>Prefixo</th><th>Descrição</th></tr>
+    <tr><td><code>scl-model</code></td><td>Model com $fillable, $casts, relacionamentos, scopes</td></tr>
+    <tr><td><code>scl-controller-full</code></td><td>Controller CRUD com filtros, paginação, authorize()</td></tr>
+    <tr><td><code>scl-request-store</code></td><td>FormRequest para store</td></tr>
+    <tr><td><code>scl-request-update</code></td><td>FormRequest para update com unique ignore</td></tr>
+    <tr><td><code>scl-policy</code></td><td>Policy com lógica admin/dono</td></tr>
+    <tr><td><code>scl-middleware-admin</code></td><td>Middleware AdminOnly</td></tr>
+    <tr><td><code>scl-routes-full</code></td><td>Grupo de rotas auth e admin</td></tr>
+    <tr><td><code>scl-migration-full</code></td><td>Migration com campos comuns</td></tr>
+    <tr><td><code>scl-seeder-basic</code></td><td>Seeder com admin e usuário</td></tr>
+    <tr><td><code>scl-dashboard-controller</code></td><td>DashboardController com contagens</td></tr>
+  </table>
+
+  <hr>
+
+  <h3>JavaScript — 2 snippets</h3>
+  <table>
+    <tr><th>Prefixo</th><th>Descrição</th></tr>
+    <tr><td><code>scl-confirm-delete</code></td><td>Função sclConfirmDelete(formId, nome)</td></tr>
+    <tr><td><code>scl-alert-auto-close</code></td><td>Auto-fechar alertas após 4 segundos</td></tr>
+  </table>
+
+  <h3>CSS — 2 snippets</h3>
+  <table>
+    <tr><th>Prefixo</th><th>Descrição</th></tr>
+    <tr><td><code>scl-custom-vars</code></td><td>Variáveis CSS customizáveis</td></tr>
+    <tr><td><code>scl-custom-component</code></td><td>Estrutura base para componente customizado</td></tr>
+  </table>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════
+     ABA: COMPONENTES
+     ════════════════════════════════════════════════════════════ -->
+<div id="tab-componentes" class="tab-content">
+  <h2>Componentes CSS — Exemplos Visuais</h2>
+  <p>Estes são os componentes disponíveis nos assets CSS. Copie os 4 arquivos CSS para <code>public/css/</code> do seu projeto.</p>
+
+  <h3>Botões</h3>
+  <div class="preview-box">
+    <button class="btn-demo btn-primary-demo">Primary</button>
+    <button class="btn-demo btn-secondary-demo">Secondary</button>
+    <button class="btn-demo btn-danger-demo">Danger</button>
+    <button class="btn-demo btn-outline-demo">Outline</button>
+  </div>
+  <p>Classes: <code>.btn .btn-primary</code>, <code>.btn .btn-secondary</code>, <code>.btn .btn-danger</code>, <code>.btn .btn-outline</code></p>
+  <p>Tamanhos: <code>.btn-sm</code>, <code>.btn-lg</code></p>
+
+  <h3>Badges</h3>
+  <div class="preview-box">
+    <span class="badge-demo badge-success-demo">Ativo</span>
+    <span class="badge-demo badge-danger-demo">Inativo</span>
+    <span class="badge-demo badge-warning-demo">Pendente</span>
+    <span class="badge-demo badge-info-demo">Info</span>
+  </div>
+  <p>Classes: <code>.badge .badge-success</code>, <code>.badge-danger</code>, <code>.badge-warning</code>, <code>.badge-info</code>, <code>.badge-secondary</code></p>
+
+  <h3>Alertas</h3>
+  <div class="preview-box">
+    <div class="alert-demo alert-success-demo"><span>✅ Registro criado com sucesso!</span><span>×</span></div>
+    <div class="alert-demo alert-danger-demo"><span>❌ Erro ao processar requisição.</span><span>×</span></div>
+  </div>
+  <p>Classes: <code>.alert .alert-success</code>, <code>.alert-danger</code>, <code>.alert-warning</code>, <code>.alert-info</code></p>
+
+  <h3>Cards</h3>
+  <p>Use a classe <code>.card</code> com <code>.card-header</code>, <code>.card-body</code>, <code>.card-footer</code>.</p>
+  <div class="code-block">
+    <div class="code-block-header"><span>blade</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+    <pre>&lt;div class="card"&gt;
+    &lt;div class="card-header"&gt;&lt;h3&gt;Título&lt;/h3&gt;&lt;/div&gt;
+    &lt;div class="card-body"&gt;Conteúdo&lt;/div&gt;
+    &lt;div class="card-footer"&gt;Rodapé&lt;/div&gt;
+&lt;/div&gt;</pre>
+  </div>
+
+  <h3>Tabelas</h3>
+  <p>Classes: <code>.table</code>, <code>.table-striped</code>, <code>.table-hover</code>, <code>.table-responsive</code></p>
+
+  <h3>Formulários</h3>
+  <p>Classes: <code>.form-group</code>, <code>.form-label</code>, <code>.form-control</code>, <code>.is-invalid</code>, <code>.invalid-feedback</code></p>
+  <p>O campo <code>.required</code> no label exibe asterisco vermelho.</p>
+
+  <h3>Layout</h3>
+  <p>Classes: <code>.scl-navbar</code>, <code>.scl-footer</code>, <code>.scl-main</code>, <code>.container</code></p>
+  <p>Grids: <code>.form-grid</code>, <code>.grid-2</code>, <code>.grid-3</code>, <code>.scl-stats-grid</code></p>
+
+  <h3>Utilities</h3>
+  <table>
+    <tr><th>Categoria</th><th>Classes</th></tr>
+    <tr><td>Flex</td><td><code>.d-flex .justify-between .justify-center .align-center .flex-1</code></td></tr>
+    <tr><td>Gap</td><td><code>.gap-1 .gap-2 .gap-3 .gap-4</code></td></tr>
+    <tr><td>Margin</td><td><code>.mt-1 .mt-2 .mt-3 .mt-4 .mb-1 .mb-2 .mb-3 .mb-4</code></td></tr>
+    <tr><td>Padding</td><td><code>.p-1 .p-2 .p-3 .p-4</code></td></tr>
+    <tr><td>Texto</td><td><code>.text-muted .text-sm .text-center .text-right .font-bold</code></td></tr>
+    <tr><td>Display</td><td><code>.d-none .d-block .d-inline</code></td></tr>
+    <tr><td>Largura</td><td><code>.w-100 .flex-1</code></td></tr>
+  </table>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════
+     ABA: BANCO DE DADOS
+     ════════════════════════════════════════════════════════════ -->
+<div id="tab-banco" class="tab-content">
+  <h2>Banco de Dados</h2>
+
+  <h3>MySQL (Padrão)</h3>
+
+  <h4>Configuração do .env</h4>
+  <div class="code-block">
+    <div class="code-block-header"><span>.env</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+    <pre>DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=meu_projeto
+DB_USERNAME=root
+DB_PASSWORD=sua_senha</pre>
+  </div>
+
+  <h4>Criar o banco</h4>
+  <div class="code-block">
+    <div class="code-block-header"><span>SQL</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+    <pre>CREATE DATABASE meu_projeto
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_unicode_ci;</pre>
+  </div>
+
+  <h4>config/database.php — Conferir charset</h4>
+  <div class="code-block">
+    <div class="code-block-header"><span>php</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+    <pre>'mysql' => [
+    'charset' => 'utf8mb4',
+    'collation' => 'utf8mb4_unicode_ci',
+],</pre>
+  </div>
+
+  <h4>Boas práticas de migrations</h4>
+  <ul>
+    <li>Use <code>foreignId('user_id')->constrained()->cascadeOnDelete()</code> para FKs</li>
+    <li>Adicione <code>->index()</code> em campos usados em filtros/busca</li>
+    <li>Use <code>->default()</code> para valores padrão</li>
+    <li>Use <code>->nullable()</code> apenas quando realmente necessário</li>
+    <li>Sempre nomeie as migrations de forma descritiva</li>
+  </ul>
+
+  <hr>
+
+  <h3>Oracle (Alternativo)</h3>
+
+  <div class="doc-tip warning">
+    <strong>⚠️ Aviso:</strong> Oracle com Laravel exige cuidados extras. Leia toda esta seção antes de começar.
+  </div>
+
+  <h4>1. Pacote necessário</h4>
+  <div class="code-block">
+    <div class="code-block-header"><span>bash</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+    <pre>composer require yajra/laravel-oci8</pre>
+  </div>
+
+  <h4>2. Configuração do .env</h4>
+  <div class="code-block">
+    <div class="code-block-header"><span>.env</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+    <pre>DB_CONNECTION=oracle
+DB_HOST=127.0.0.1
+DB_PORT=1521
+DB_DATABASE=XE
+DB_USERNAME=seu_usuario
+DB_PASSWORD=sua_senha
+DB_SERVICE_NAME=XE</pre>
+  </div>
+
+  <h4>3. config/database.php</h4>
+  <div class="code-block">
+    <div class="code-block-header"><span>php</span><button class="copy-btn" onclick="copyCode(this)">Copiar</button></div>
+    <pre>'oracle' => [
+    'driver'         => 'oracle',
+    'tns'            => env('DB_TNS', ''),
+    'host'           => env('DB_HOST', '127.0.0.1'),
+    'port'           => env('DB_PORT', '1521'),
+    'database'       => env('DB_DATABASE', 'XE'),
+    'service_name'   => env('DB_SERVICE_NAME', 'XE'),
+    'username'       => env('DB_USERNAME', ''),
+    'password'       => env('DB_PASSWORD', ''),
+    'charset'        => 'AL32UTF8',
+    'prefix'         => '',
+    'prefix_schema'  => env('DB_SCHEMA_PREFIX', ''),
+],</pre>
+  </div>
+
+  <h4>4. Diferenças CRÍTICAS nas migrations</h4>
+  <table>
+    <tr><th>MySQL</th><th>Oracle</th><th>Cuidado</th></tr>
+    <tr><td><code>enum('status', [...])</code></td><td><code>string('status', 20)</code></td><td>Oracle NÃO suporta ENUM. Use string + validação no FormRequest</td></tr>
+    <tr><td>Nomes livres</td><td>Max 30 caracteres</td><td>Nomes de tabelas e colunas limitados a 30 chars</td></tr>
+    <tr><td>Auto increment nativo</td><td>Sequences</td><td>O pacote oci8 gerencia automaticamente</td></tr>
+    <tr><td><code>boolean()</code></td><td><code>boolean()</code></td><td>Oracle armazena como NUMBER(1). Funciona, mas cuidado com comparações</td></tr>
+    <tr><td><code>text()</code></td><td><code>text()</code></td><td>Mapeado para CLOB. Pode ter limitações em ORDER BY</td></tr>
+    <tr><td>Case insensitive</td><td>Case SENSITIVE</td><td>Tabelas e colunas em MAIÚSCULO por padrão</td></tr>
+  </table>
+
+  <h4>5. Cuidados com paginate()</h4>
+  <div class="doc-tip danger">
+    <strong>❌ Problema comum:</strong> <code>paginate()</code> pode falhar com subqueries complexas no Oracle. Simplifique as queries ou use <code>simplePaginate()</code>.
+  </div>
+
+  <h4>6. Dica prática</h4>
+  <p>Se possível, use MySQL no concurso. Oracle exige configuração extra e tem limitações que consomem tempo precioso.</p>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════
+     ABA: TUTORIAL CRUD
+     ════════════════════════════════════════════════════════════ -->
+<div id="tab-crud" class="tab-content">
+  <h2>Tutorial CRUD — Passo a Passo Genérico</h2>
+  <p>Este tutorial serve para criar <strong>qualquer CRUD</strong> na sua aplicação. Substitua "Item" pelo nome do seu recurso.</p>
+
+  <div class="doc-tip info">
+    <strong>📖 Tutorial completo:</strong> Veja <code>docs/examples/crud-generico.md</code> para o guia detalhado com 20+ passos.
+  </div>
+
+  <h3>Resumo dos Passos</h3>
+
+  <div class="step"><span class="step-number">1</span> <strong>Criar projeto:</strong> <code>composer create-project laravel/laravel meu-projeto "10.*"</code></div>
+  <div class="step"><span class="step-number">2</span> <strong>Configurar .env:</strong> banco, APP_NAME, APP_URL</div>
+  <div class="step"><span class="step-number">3</span> <strong>Instalar Breeze:</strong> <code>composer require laravel/breeze --dev && php artisan breeze:install blade</code></div>
+  <div class="step"><span class="step-number">4</span> <strong>Copiar assets:</strong> CSS e JS da extensão para <code>public/</code></div>
+  <div class="step"><span class="step-number">5</span> <strong>Layout base:</strong> snippet <code>scl-layout</code> em <code>layouts/app.blade.php</code></div>
+  <div class="step"><span class="step-number">6</span> <strong>Navbar:</strong> snippet <code>scl-navbar</code> em <code>layouts/_navbar.blade.php</code></div>
+  <div class="step"><span class="step-number">7</span> <strong>Footer:</strong> snippet <code>scl-footer</code> em <code>layouts/_footer.blade.php</code></div>
+  <div class="step"><span class="step-number">8</span> <strong>Alertas:</strong> snippet <code>scl-alert</code> em <code>layouts/_alert.blade.php</code></div>
+  <div class="step"><span class="step-number">9</span> <strong>Migration is_admin:</strong> adicionar campo boolean na tabela users</div>
+  <div class="step"><span class="step-number">10</span> <strong>Migration recurso:</strong> snippet <code>scl-migration-full</code></div>
+  <div class="step"><span class="step-number">11</span> <strong>Model:</strong> snippet <code>scl-model</code></div>
+  <div class="step"><span class="step-number">12</span> <strong>Controller:</strong> snippet <code>scl-controller-full</code></div>
+  <div class="step"><span class="step-number">13</span> <strong>StoreRequest:</strong> snippet <code>scl-request-store</code></div>
+  <div class="step"><span class="step-number">14</span> <strong>UpdateRequest:</strong> snippet <code>scl-request-update</code></div>
+  <div class="step"><span class="step-number">15</span> <strong>Policy:</strong> snippet <code>scl-policy</code> + registrar no AuthServiceProvider</div>
+  <div class="step"><span class="step-number">16</span> <strong>Middleware:</strong> snippet <code>scl-middleware-admin</code> + registrar no Kernel.php</div>
+  <div class="step"><span class="step-number">17</span> <strong>Rotas:</strong> snippet <code>scl-routes-full</code></div>
+  <div class="step"><span class="step-number">18</span> <strong>View index:</strong> snippets <code>scl-page-header</code> + <code>scl-filter</code> + <code>scl-table</code> + <code>scl-pagination</code></div>
+  <div class="step"><span class="step-number">19</span> <strong>View create:</strong> snippet <code>scl-form-create</code> + campos <code>scl-field-*</code></div>
+  <div class="step"><span class="step-number">20</span> <strong>View edit:</strong> snippet <code>scl-form-edit</code> + campos <code>scl-field-*</code></div>
+  <div class="step"><span class="step-number">21</span> <strong>Seeder:</strong> snippet <code>scl-seeder-basic</code></div>
+  <div class="step"><span class="step-number">22</span> <strong>Migrate + seed:</strong> <code>php artisan migrate --seed</code></div>
+  <div class="step"><span class="step-number">23</span> <strong>Testar:</strong> <code>php artisan serve</code> e testar todo o fluxo</div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════
+     ABA: BLUEPRINTS
+     ════════════════════════════════════════════════════════════ -->
+<div id="tab-blueprints" class="tab-content">
+  <h2>Blueprints — Diagramas de Telas</h2>
+  <p>Representações visuais de como montar cada tipo de tela usando os snippets.</p>
+
+  <h3>Layout Base</h3>
+  <div class="code-block">
+    <div class="code-block-header"><span>blueprint</span></div>
+    <pre>┌──────────────────────────────────────────────┐
+│  NAVBAR  [Logo]  [Home] [Items]  [User ▾]    │ ← scl-navbar
+├──────────────────────────────────────────────┤
+│                                              │
+│  ┌──────────────────────────────────────┐    │
+│  │  @yield('content')                    │    │ ← scl-layout
+│  │                                       │    │
+│  │  Aqui vai o conteúdo de cada página  │    │
+│  │                                       │    │
+│  └──────────────────────────────────────┘    │
+│                                              │
+├──────────────────────────────────────────────┤
+│  FOOTER  © 2026 App. Todos os direitos...    │ ← scl-footer
+└──────────────────────────────────────────────┘</pre>
+  </div>
+
+  <h3>Dashboard</h3>
+  <div class="code-block">
+    <div class="code-block-header"><span>blueprint</span></div>
+    <pre>┌──────────────────────────────────────────────┐
+│  Título: Dashboard                           │
+├───────────┬───────────┬───────────┬──────────┤
+│  📦 Total │  ✅ Ativos │  👥 Users │  📊 Rec  │ ← scl-dashboard
+│    120    │     98    │     45    │    12    │    (stat cards)
+├───────────┴───────────┴───────────┴──────────┤
+│                                              │
+│  ┌──────────────────────────────────────┐    │
+│  │  Últimos Registros (card + table)    │    │ ← scl-card + scl-table
+│  │  # │ Nome │ Status │ Data           │    │
+│  │  1 │ ...  │ Ativo  │ 19/03/2026     │    │
+│  └──────────────────────────────────────┘    │
+└──────────────────────────────────────────────┘</pre>
+  </div>
+
+  <h3>Listagem com Filtro + Tabela + Paginação</h3>
+  <div class="code-block">
+    <div class="code-block-header"><span>blueprint</span></div>
+    <pre>┌──────────────────────────────────────────────┐
+│  [Título da Página]        [+ Novo Registro] │ ← scl-page-header
+├──────────────────────────────────────────────┤
+│  ┌──────────────────────────────────────┐    │
+│  │ [🔍 Buscar...] [Status ▾] [Filtrar] │    │ ← scl-filter
+│  │                           [Limpar]   │    │
+│  └──────────────────────────────────────┘    │
+│                                              │
+│  ┌──────────────────────────────────────┐    │
+│  │  #  │ Nome  │ Email │ Status │ Ações │    │ ← scl-table
+│  │─────│───────│───────│────────│───────│    │
+│  │  1  │ João  │ j@... │ ✅Ativo │ E | X │    │
+│  │  2  │ Maria │ m@... │ ❌Inat. │ E | X │    │
+│  │  -  │ Nenhum registro encontrado.    │    │ ← @empty
+│  └──────────────────────────────────────┘    │
+│                                              │
+│  Mostrando 1 a 15 de 45  [< 1 2 3 >]       │ ← scl-pagination
+└──────────────────────────────────────────────┘</pre>
+  </div>
+
+  <h3>Formulário Create/Edit</h3>
+  <div class="code-block">
+    <div class="code-block-header"><span>blueprint</span></div>
+    <pre>┌──────────────────────────────────────────────┐
+│  [Criar Item] ou [Editar Item]               │
+├──────────────────────────────────────────────┤
+│  ┌──────────────────────────────────────┐    │
+│  │  CARD                                 │    │ ← scl-form-create
+│  │  ┌────────────────┬─────────────────┐ │    │   ou scl-form-edit
+│  │  │  Nome *         │  Email *        │ │    │
+│  │  │  [___________] │  [___________]  │ │    │ ← scl-field-text
+│  │  │  Erro: obrig.  │                  │ │    │   scl-field-email
+│  │  ├────────────────┼─────────────────┤ │    │
+│  │  │  Categoria *    │  Quantidade *   │ │    │ ← scl-field-select
+│  │  │  [Selecione▾]  │  [___________]  │ │    │   scl-field-number
+│  │  ├────────────────┴─────────────────┤ │    │
+│  │  │  Descrição                        │ │    │ ← scl-field-textarea
+│  │  │  [_____________________________] │ │    │
+│  │  ├──────────────────────────────────┤ │    │
+│  │  │  [Salvar]  [Cancelar]            │ │    │
+│  │  └──────────────────────────────────┘ │    │
+│  └──────────────────────────────────────┘    │
+└──────────────────────────────────────────────┘</pre>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════
+     ABA: TROUBLESHOOTING
+     ════════════════════════════════════════════════════════════ -->
+<div id="tab-troubleshooting" class="tab-content">
+  <h2>Troubleshooting — Problemas Comuns</h2>
+
+  <h3>Snippets não aparecem</h3>
+  <div class="step">
+    <strong>Causa:</strong> O tipo de arquivo não está correto.<br>
+    <strong>Solução:</strong> Verifique se o arquivo tem a extensão correta (<code>.blade.php</code>, <code>.php</code>, <code>.js</code>, <code>.css</code>). No VS Code, verifique o seletor de linguagem no canto inferior direito. Para arquivos Blade, o VS Code precisa reconhecer como "Blade" — instale a extensão "Laravel Blade Snippets" se necessário.
+  </div>
+
+  <h3>CSS não carrega</h3>
+  <div class="step">
+    <strong>Causa:</strong> Assets não foram copiados para <code>public/</code>.<br>
+    <strong>Solução:</strong> Copie <code>assets/css/*</code> para <code>public/css/</code> e <code>assets/js/*</code> para <code>public/js/</code>. Verifique se os links no layout usam <code>{{ asset('css/scl-reset.css') }}</code>.
+  </div>
+
+  <h3>Navbar sobrepõe conteúdo</h3>
+  <div class="step">
+    <strong>Causa:</strong> O <code>&lt;main&gt;</code> não tem padding-top suficiente.<br>
+    <strong>Solução:</strong> Use a classe <code>.scl-main</code> no elemento <code>&lt;main&gt;</code>. Ela já inclui <code>padding-top</code> calculado para a altura da navbar.
+  </div>
+
+  <h3>Formulário não salva</h3>
+  <div class="step">
+    <strong>Causa 1:</strong> Faltou <code>@csrf</code> no formulário.<br>
+    <strong>Causa 2:</strong> Faltou <code>@method('PUT')</code> no formulário de edição.<br>
+    <strong>Causa 3:</strong> Os campos não estão no <code>$fillable</code> do Model.<br>
+    <strong>Solução:</strong> Verifique os 3 itens acima. Os snippets <code>scl-form-create</code> e <code>scl-form-edit</code> já incluem as diretivas corretas.
+  </div>
+
+  <h3>Policy não funciona</h3>
+  <div class="step">
+    <strong>Causa:</strong> Policy não registrada no <code>AuthServiceProvider</code>.<br>
+    <strong>Solução:</strong> Adicione ao array <code>$policies</code>:<br>
+    <code>Item::class => ItemPolicy::class,</code>
+  </div>
+
+  <h3>Middleware admin não funciona</h3>
+  <div class="step">
+    <strong>Causa:</strong> Middleware não registrado no <code>Kernel.php</code>.<br>
+    <strong>Solução:</strong> Adicione em <code>$middlewareAliases</code>:<br>
+    <code>'admin' => \App\Http\Middleware\AdminOnly::class,</code>
+  </div>
+
+  <h3>Paginação com filtro perde parâmetros</h3>
+  <div class="step">
+    <strong>Causa:</strong> Faltou <code>->withQueryString()</code> na paginação.<br>
+    <strong>Solução:</strong> Use <code>$items = $query->paginate(15)->withQueryString();</code> no controller. O snippet <code>scl-controller-full</code> já inclui isso.
+  </div>
+
+  <h3>Erro "Column not found" após migration</h3>
+  <div class="step">
+    <strong>Causa:</strong> O campo existe na migration mas não no <code>$fillable</code> do Model, ou vice-versa.<br>
+    <strong>Solução:</strong> Sincronize os campos entre migration e Model. Rode <code>php artisan migrate:fresh --seed</code> se necessário.
+  </div>
+
+  <h3>old() não funciona no edit</h3>
+  <div class="step">
+    <strong>Causa:</strong> Está usando <code>old('campo')</code> sem o valor padrão do model.<br>
+    <strong>Solução:</strong> Use <code>old('campo', $item->campo)</code>. Os snippets <code>scl-field-*</code> já incluem isso com <code>old('name', $item->name ?? '')</code>.
+  </div>
+</div>
+
+</div><!-- /.content -->
+
+<script>
+function switchTab(tabName) {
+  // Desativar todas as abas
+  document.querySelectorAll('.tab-btn').forEach(function(btn) { btn.classList.remove('active'); });
+  document.querySelectorAll('.tab-content').forEach(function(content) { content.classList.remove('active'); });
+
+  // Ativar aba selecionada
+  document.getElementById('tab-' + tabName).classList.add('active');
+  // Ativar botão correspondente
+  var buttons = document.querySelectorAll('.tab-btn');
+  var tabMap = { 'inicio': 0, 'snippets': 1, 'componentes': 2, 'banco': 3, 'crud': 4, 'blueprints': 5, 'troubleshooting': 6 };
+  if (tabMap[tabName] !== undefined) {
+    buttons[tabMap[tabName]].classList.add('active');
+  }
+}
+
+function copyCode(btn) {
+  var pre = btn.closest('.code-block').querySelector('pre');
+  var text = pre.textContent;
+  // Tentar copiar via VS Code API
+  try {
+    var vscode = acquireVsCodeApi();
+    vscode.postMessage({ command: 'copyToClipboard', text: text });
+  } catch (e) {
+    // Fallback: clipboard API
+    navigator.clipboard.writeText(text).then(function() {
+      btn.textContent = '✓ Copiado!';
+      setTimeout(function() { btn.textContent = 'Copiar'; }, 2000);
+    });
+  }
+  btn.textContent = '✓ Copiado!';
+  setTimeout(function() { btn.textContent = 'Copiar'; }, 2000);
+}
+</script>
+
+</body>
+</html>

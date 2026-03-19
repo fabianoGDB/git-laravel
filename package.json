@@ -1,0 +1,70 @@
+{
+  "name": "simply-component-library",
+  "displayName": "Simply Component Library",
+  "description": "Kit de sobrevivência Laravel 10 para concursos e provas práticas. Snippets Blade/PHP/JS/CSS prontos para uso, CSS próprio leve e funcional, documentação completa com tutorial CRUD passo a passo.",
+  "version": "1.1.0",
+  "publisher": "fabianogdb",
+  "engines": {
+    "vscode": "^1.70.0"
+  },
+  "categories": [
+    "Snippets",
+    "Other"
+  ],
+  "keywords": [
+    "laravel",
+    "blade",
+    "crud",
+    "snippets",
+    "php",
+    "component library"
+  ],
+  "icon": "icon.png",
+  "activationEvents": [
+    "onCommand:simplyComponentLibrary.openDocs"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "simplyComponentLibrary.openDocs",
+        "title": "SCL: Abrir Documentação",
+        "category": "Simply Component Library"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "simplyComponentLibrary.openDocs",
+        "key": "ctrl+alt+s",
+        "mac": "cmd+alt+s"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "blade",
+        "path": "./snippets/blade.code-snippets"
+      },
+      {
+        "language": "php",
+        "path": "./snippets/php.code-snippets"
+      },
+      {
+        "language": "javascript",
+        "path": "./snippets/js.code-snippets"
+      },
+      {
+        "language": "css",
+        "path": "./snippets/css.code-snippets"
+      },
+      {
+        "language": "html",
+        "path": "./snippets/html.code-snippets"
+      }
+    ]
+  },
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "license": "MIT"
+}

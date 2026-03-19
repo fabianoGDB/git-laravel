@@ -1,0 +1,42 @@
+{
+  "SCL Confirm Delete": {
+    "prefix": "scl-confirm-delete",
+    "scope": "javascript",
+    "description": "Função sclConfirmDelete com confirm() e submit()",
+    "body": [
+      "/**",
+      " * Confirmação antes de deletar registro",
+      " * @param {string} formId - ID do formulário de exclusão",
+      " * @param {string} nome - Nome do item para exibir na confirmação",
+      " */",
+      "function sclConfirmDelete(formId, nome) {",
+      "    if (confirm('Tem certeza que deseja excluir \"' + nome + '\"? Esta ação não pode ser desfeita.')) {",
+      "        document.getElementById(formId).submit();",
+      "    }",
+      "}"
+    ]
+  },
+
+  "SCL Alert Auto Close": {
+    "prefix": "scl-alert-auto-close",
+    "scope": "javascript",
+    "description": "Função para fechar alertas automaticamente com timeout",
+    "body": [
+      "/**",
+      " * Auto-fechar alertas após 4 segundos",
+      " */",
+      "document.addEventListener('DOMContentLoaded', function() {",
+      "    var alertas = document.querySelectorAll('.alert');",
+      "    alertas.forEach(function(alerta) {",
+      "        setTimeout(function() {",
+      "            alerta.style.transition = 'opacity 0.5s ease';",
+      "            alerta.style.opacity = '0';",
+      "            setTimeout(function() {",
+      "                alerta.remove();",
+      "            }, 500);",
+      "        }, 4000);",
+      "    });",
+      "});"
+    ]
+  }
+}

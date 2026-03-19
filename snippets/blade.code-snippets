@@ -1,0 +1,522 @@
+{
+  "SCL Layout Base": {
+    "prefix": "scl-layout",
+    "scope": "blade,html",
+    "description": "Layout base completo com navbar, footer, assets CSS/JS e @yield('content')",
+    "body": [
+      "<!DOCTYPE html>",
+      "<html lang=\"pt-BR\">",
+      "<head>",
+      "    <meta charset=\"UTF-8\">",
+      "    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "    <meta name=\"csrf-token\" content=\"{{ csrf_token() }}\">",
+      "    <title>@yield('title', '${1:Minha Aplicação}')</title>",
+      "    <link rel=\"stylesheet\" href=\"{{ asset('css/scl-reset.css') }}\">",
+      "    <link rel=\"stylesheet\" href=\"{{ asset('css/scl-layout.css') }}\">",
+      "    <link rel=\"stylesheet\" href=\"{{ asset('css/scl-components.css') }}\">",
+      "    <link rel=\"stylesheet\" href=\"{{ asset('css/scl-utilities.css') }}\">",
+      "    @stack('styles')",
+      "</head>",
+      "<body>",
+      "    @include('layouts._navbar')",
+      "",
+      "    <main class=\"scl-main\">",
+      "        <div class=\"container\">",
+      "            @include('layouts._alert')",
+      "            @yield('content')",
+      "        </div>",
+      "    </main>",
+      "",
+      "    @include('layouts._footer')",
+      "",
+      "    <script src=\"{{ asset('js/scl-main.js') }}\"></script>",
+      "    @stack('scripts')",
+      "</body>",
+      "</html>"
+    ]
+  },
+
+  "SCL Navbar": {
+    "prefix": "scl-navbar",
+    "scope": "blade,html",
+    "description": "Navbar com logo, links de navegação, @auth com nome do usuário e logout, @guest com login",
+    "body": [
+      "<nav class=\"scl-navbar\">",
+      "    <div class=\"container d-flex justify-between align-center\">",
+      "        <a href=\"{{ url('/') }}\" class=\"scl-navbar-brand\">${1:Logo}</a>",
+      "",
+      "        <button class=\"scl-menu-toggle\" onclick=\"sclToggleMenu()\">&#9776;</button>",
+      "",
+      "        <ul class=\"scl-navbar-nav\" id=\"sclNavMenu\">",
+      "            <li><a href=\"{{ route('${2:dashboard}') }}\">Home</a></li>",
+      "            <li><a href=\"{{ route('${3:items.index}') }}\">${4:Items}</a></li>",
+      "        </ul>",
+      "",
+      "        <div class=\"scl-navbar-auth\">",
+      "            @auth",
+      "                <span class=\"text-sm\">{{ Auth::user()->name }}</span>",
+      "                <form method=\"POST\" action=\"{{ route('logout') }}\" style=\"display:inline;\">",
+      "                    @csrf",
+      "                    <button type=\"submit\" class=\"btn btn-outline btn-sm\">Sair</button>",
+      "                </form>",
+      "            @endauth",
+      "            @guest",
+      "                <a href=\"{{ route('login') }}\" class=\"btn btn-primary btn-sm\">Login</a>",
+      "            @endguest",
+      "        </div>",
+      "    </div>",
+      "</nav>"
+    ]
+  },
+
+  "SCL Footer": {
+    "prefix": "scl-footer",
+    "scope": "blade,html",
+    "description": "Footer padrão com texto e ano dinâmico",
+    "body": [
+      "<footer class=\"scl-footer\">",
+      "    <div class=\"container text-center\">",
+      "        <p>&copy; {{ date('Y') }} ${1:Minha Aplicação}. Todos os direitos reservados.</p>",
+      "    </div>",
+      "</footer>"
+    ]
+  },
+
+  "SCL Page Header": {
+    "prefix": "scl-page-header",
+    "scope": "blade,html",
+    "description": "Header de página com título e botão de ação",
+    "body": [
+      "<div class=\"d-flex justify-between align-center mb-3\">",
+      "    <h1>${1:Título da Página}</h1>",
+      "    <a href=\"{{ route('${2:items.create}') }}\" class=\"btn btn-primary\">${3:+ Novo Registro}</a>",
+      "</div>"
+    ]
+  },
+
+  "SCL Dashboard": {
+    "prefix": "scl-dashboard",
+    "scope": "blade,html",
+    "description": "Grid de 4 stat cards com ícone, label e valor dinâmico",
+    "body": [
+      "@section('title', 'Dashboard')",
+      "",
+      "<div class=\"scl-stats-grid\">",
+      "    <div class=\"scl-stat-card\">",
+      "        <div class=\"scl-stat-icon\">📦</div>",
+      "        <div class=\"scl-stat-info\">",
+      "            <span class=\"scl-stat-value\">{{ \\$${1:totalItems} }}</span>",
+      "            <span class=\"scl-stat-label\">${2:Total Items}</span>",
+      "        </div>",
+      "    </div>",
+      "",
+      "    <div class=\"scl-stat-card\">",
+      "        <div class=\"scl-stat-icon\">✅</div>",
+      "        <div class=\"scl-stat-info\">",
+      "            <span class=\"scl-stat-value\">{{ \\$${3:totalActive} }}</span>",
+      "            <span class=\"scl-stat-label\">${4:Ativos}</span>",
+      "        </div>",
+      "    </div>",
+      "",
+      "    <div class=\"scl-stat-card\">",
+      "        <div class=\"scl-stat-icon\">👥</div>",
+      "        <div class=\"scl-stat-info\">",
+      "            <span class=\"scl-stat-value\">{{ \\$${5:totalUsers} }}</span>",
+      "            <span class=\"scl-stat-label\">${6:Usuários}</span>",
+      "        </div>",
+      "    </div>",
+      "",
+      "    <div class=\"scl-stat-card\">",
+      "        <div class=\"scl-stat-icon\">📊</div>",
+      "        <div class=\"scl-stat-info\">",
+      "            <span class=\"scl-stat-value\">{{ \\$${7:totalRecent} }}</span>",
+      "            <span class=\"scl-stat-label\">${8:Recentes}</span>",
+      "        </div>",
+      "    </div>",
+      "</div>"
+    ]
+  },
+
+  "SCL Card": {
+    "prefix": "scl-card",
+    "scope": "blade,html",
+    "description": "Card com header, body e footer",
+    "body": [
+      "<div class=\"card\">",
+      "    <div class=\"card-header\">",
+      "        <h3>${1:Título do Card}</h3>",
+      "    </div>",
+      "    <div class=\"card-body\">",
+      "        ${2:Conteúdo do card}",
+      "    </div>",
+      "    <div class=\"card-footer\">",
+      "        ${3:Rodapé do card}",
+      "    </div>",
+      "</div>"
+    ]
+  },
+
+  "SCL Table": {
+    "prefix": "scl-table",
+    "scope": "blade,html",
+    "description": "Tabela completa com @forelse, thead, tbody, empty state e coluna de ações",
+    "body": [
+      "<div class=\"table-responsive\">",
+      "    <table class=\"table table-striped table-hover\">",
+      "        <thead>",
+      "            <tr>",
+      "                <th>#</th>",
+      "                <th>${1:Nome}</th>",
+      "                <th>${2:Email}</th>",
+      "                <th>${3:Status}</th>",
+      "                <th>Ações</th>",
+      "            </tr>",
+      "        </thead>",
+      "        <tbody>",
+      "            @forelse(\\$${4:items} as \\$${5:item})",
+      "                <tr>",
+      "                    <td>{{ \\$${5:item}->id }}</td>",
+      "                    <td>{{ \\$${5:item}->${6:name} }}</td>",
+      "                    <td>{{ \\$${5:item}->${7:email} }}</td>",
+      "                    <td>",
+      "                        @if(\\$${5:item}->${8:active})",
+      "                            <span class=\"badge badge-success\">Ativo</span>",
+      "                        @else",
+      "                            <span class=\"badge badge-danger\">Inativo</span>",
+      "                        @endif",
+      "                    </td>",
+      "                    <td class=\"d-flex gap-1\">",
+      "                        @can('update', \\$${5:item})",
+      "                            <a href=\"{{ route('${9:items}.edit', \\$${5:item}) }}\" class=\"btn btn-sm btn-secondary\">Editar</a>",
+      "                        @endcan",
+      "                        @can('delete', \\$${5:item})",
+      "                            <form action=\"{{ route('${9:items}.destroy', \\$${5:item}) }}\" method=\"POST\" id=\"delete-form-{{ \\$${5:item}->id }}\">",
+      "                                @csrf",
+      "                                @method('DELETE')",
+      "                                <button type=\"button\" class=\"btn btn-sm btn-danger\" onclick=\"sclConfirmDelete('delete-form-{{ \\$${5:item}->id }}', '{{ \\$${5:item}->${6:name} }}')\">Excluir</button>",
+      "                            </form>",
+      "                        @endcan",
+      "                    </td>",
+      "                </tr>",
+      "            @empty",
+      "                <tr>",
+      "                    <td colspan=\"5\" class=\"text-center text-muted\">Nenhum registro encontrado.</td>",
+      "                </tr>",
+      "            @endforelse",
+      "        </tbody>",
+      "    </table>",
+      "</div>"
+    ]
+  },
+
+  "SCL Filter": {
+    "prefix": "scl-filter",
+    "scope": "blade,html",
+    "description": "Formulário de filtro com input de busca, select dinâmico, botão filtrar e limpar",
+    "body": [
+      "<form method=\"GET\" action=\"{{ route('${1:items.index}') }}\" class=\"card mb-3\">",
+      "    <div class=\"card-body\">",
+      "        <div class=\"d-flex gap-2 align-center\">",
+      "            <input type=\"text\" name=\"search\" class=\"form-control\" placeholder=\"Buscar...\" value=\"{{ request('search') }}\">",
+      "",
+      "            <select name=\"${2:status}\" class=\"form-control\">",
+      "                <option value=\"\">Todos</option>",
+      "                <option value=\"1\" {{ request('${2:status}') == '1' ? 'selected' : '' }}>Ativo</option>",
+      "                <option value=\"0\" {{ request('${2:status}') == '0' ? 'selected' : '' }}>Inativo</option>",
+      "            </select>",
+      "",
+      "            <button type=\"submit\" class=\"btn btn-primary\">Filtrar</button>",
+      "            <a href=\"{{ route('${1:items.index}') }}\" class=\"btn btn-outline\">Limpar</a>",
+      "        </div>",
+      "    </div>",
+      "</form>"
+    ]
+  },
+
+  "SCL Pagination": {
+    "prefix": "scl-pagination",
+    "scope": "blade,html",
+    "description": "Paginação com contador de registros e links",
+    "body": [
+      "@if(\\$${1:items}->hasPages())",
+      "    <div class=\"d-flex justify-between align-center mt-3\">",
+      "        <span class=\"text-sm text-muted\">",
+      "            Mostrando {{ \\$${1:items}->firstItem() }} a {{ \\$${1:items}->lastItem() }} de {{ \\$${1:items}->total() }} registros",
+      "        </span>",
+      "        <div class=\"pagination\">",
+      "            {{ \\$${1:items}->withQueryString()->links() }}",
+      "        </div>",
+      "    </div>",
+      "@endif"
+    ]
+  },
+
+  "SCL Form Create": {
+    "prefix": "scl-form-create",
+    "scope": "blade,html",
+    "description": "Formulário de criação com card, @csrf, grid de campos e botões salvar/cancelar",
+    "body": [
+      "@extends('layouts.app')",
+      "@section('title', 'Criar ${1:Item}')",
+      "",
+      "@section('content')",
+      "<div class=\"d-flex justify-between align-center mb-3\">",
+      "    <h1>Criar ${1:Item}</h1>",
+      "</div>",
+      "",
+      "<div class=\"card\">",
+      "    <div class=\"card-body\">",
+      "        <form method=\"POST\" action=\"{{ route('${2:items}.store') }}\">",
+      "            @csrf",
+      "",
+      "            <div class=\"form-grid\">",
+      "                ${3:<!-- Use scl-field-text, scl-field-email, etc. aqui -->}",
+      "            </div>",
+      "",
+      "            <div class=\"d-flex gap-2 mt-3\">",
+      "                <button type=\"submit\" class=\"btn btn-primary\">Salvar</button>",
+      "                <a href=\"{{ route('${2:items}.index') }}\" class=\"btn btn-outline\">Cancelar</a>",
+      "            </div>",
+      "        </form>",
+      "    </div>",
+      "</div>",
+      "@endsection"
+    ]
+  },
+
+  "SCL Form Edit": {
+    "prefix": "scl-form-edit",
+    "scope": "blade,html",
+    "description": "Formulário de edição com card, @csrf, @method('PUT'), grid de campos e botões",
+    "body": [
+      "@extends('layouts.app')",
+      "@section('title', 'Editar ${1:Item}')",
+      "",
+      "@section('content')",
+      "<div class=\"d-flex justify-between align-center mb-3\">",
+      "    <h1>Editar ${1:Item}</h1>",
+      "</div>",
+      "",
+      "<div class=\"card\">",
+      "    <div class=\"card-body\">",
+      "        <form method=\"POST\" action=\"{{ route('${2:items}.update', \\$${3:item}) }}\">",
+      "            @csrf",
+      "            @method('PUT')",
+      "",
+      "            <div class=\"form-grid\">",
+      "                ${4:<!-- Use scl-field-text, scl-field-email, etc. aqui -->}",
+      "            </div>",
+      "",
+      "            <div class=\"d-flex gap-2 mt-3\">",
+      "                <button type=\"submit\" class=\"btn btn-primary\">Atualizar</button>",
+      "                <a href=\"{{ route('${2:items}.index') }}\" class=\"btn btn-outline\">Cancelar</a>",
+      "            </div>",
+      "        </form>",
+      "    </div>",
+      "</div>",
+      "@endsection"
+    ]
+  },
+
+  "SCL Field Text": {
+    "prefix": "scl-field-text",
+    "scope": "blade,html",
+    "description": "Campo input text com label, old(), @error e classe is-invalid",
+    "body": [
+      "<div class=\"form-group\">",
+      "    <label for=\"${1:name}\" class=\"form-label\">${2:Nome} <span class=\"required\">*</span></label>",
+      "    <input type=\"text\" name=\"${1:name}\" id=\"${1:name}\" class=\"form-control @error('${1:name}') is-invalid @enderror\" value=\"{{ old('${1:name}', \\$${3:item}->${1:name} ?? '') }}\" required>",
+      "    @error('${1:name}')",
+      "        <span class=\"invalid-feedback\">{{ \\$message }}</span>",
+      "    @enderror",
+      "</div>"
+    ]
+  },
+
+  "SCL Field Email": {
+    "prefix": "scl-field-email",
+    "scope": "blade,html",
+    "description": "Campo input email com label, old(), @error",
+    "body": [
+      "<div class=\"form-group\">",
+      "    <label for=\"${1:email}\" class=\"form-label\">${2:E-mail} <span class=\"required\">*</span></label>",
+      "    <input type=\"email\" name=\"${1:email}\" id=\"${1:email}\" class=\"form-control @error('${1:email}') is-invalid @enderror\" value=\"{{ old('${1:email}', \\$${3:item}->${1:email} ?? '') }}\" required>",
+      "    @error('${1:email}')",
+      "        <span class=\"invalid-feedback\">{{ \\$message }}</span>",
+      "    @enderror",
+      "</div>"
+    ]
+  },
+
+  "SCL Field Password": {
+    "prefix": "scl-field-password",
+    "scope": "blade,html",
+    "description": "Campo input password com label e @error",
+    "body": [
+      "<div class=\"form-group\">",
+      "    <label for=\"${1:password}\" class=\"form-label\">${2:Senha} <span class=\"required\">*</span></label>",
+      "    <input type=\"password\" name=\"${1:password}\" id=\"${1:password}\" class=\"form-control @error('${1:password}') is-invalid @enderror\" required>",
+      "    @error('${1:password}')",
+      "        <span class=\"invalid-feedback\">{{ \\$message }}</span>",
+      "    @enderror",
+      "</div>"
+    ]
+  },
+
+  "SCL Field Number": {
+    "prefix": "scl-field-number",
+    "scope": "blade,html",
+    "description": "Campo input number com label, old(), @error",
+    "body": [
+      "<div class=\"form-group\">",
+      "    <label for=\"${1:quantity}\" class=\"form-label\">${2:Quantidade} <span class=\"required\">*</span></label>",
+      "    <input type=\"number\" name=\"${1:quantity}\" id=\"${1:quantity}\" class=\"form-control @error('${1:quantity}') is-invalid @enderror\" value=\"{{ old('${1:quantity}', \\$${3:item}->${1:quantity} ?? '') }}\" min=\"0\" step=\"1\" required>",
+      "    @error('${1:quantity}')",
+      "        <span class=\"invalid-feedback\">{{ \\$message }}</span>",
+      "    @enderror",
+      "</div>"
+    ]
+  },
+
+  "SCL Field Textarea": {
+    "prefix": "scl-field-textarea",
+    "scope": "blade,html",
+    "description": "Textarea com label, old(), @error",
+    "body": [
+      "<div class=\"form-group\">",
+      "    <label for=\"${1:description}\" class=\"form-label\">${2:Descrição}</label>",
+      "    <textarea name=\"${1:description}\" id=\"${1:description}\" class=\"form-control @error('${1:description}') is-invalid @enderror\" rows=\"4\">{{ old('${1:description}', \\$${3:item}->${1:description} ?? '') }}</textarea>",
+      "    @error('${1:description}')",
+      "        <span class=\"invalid-feedback\">{{ \\$message }}</span>",
+      "    @enderror",
+      "</div>"
+    ]
+  },
+
+  "SCL Field Select": {
+    "prefix": "scl-field-select",
+    "scope": "blade,html",
+    "description": "Select com label, @foreach de opções, old() selecionado, @error",
+    "body": [
+      "<div class=\"form-group\">",
+      "    <label for=\"${1:category_id}\" class=\"form-label\">${2:Categoria} <span class=\"required\">*</span></label>",
+      "    <select name=\"${1:category_id}\" id=\"${1:category_id}\" class=\"form-control @error('${1:category_id}') is-invalid @enderror\" required>",
+      "        <option value=\"\">Selecione...</option>",
+      "        @foreach(\\$${3:categories} as \\$${4:category})",
+      "            <option value=\"{{ \\$${4:category}->id }}\" {{ old('${1:category_id}', \\$${5:item}->${1:category_id} ?? '') == \\$${4:category}->id ? 'selected' : '' }}>",
+      "                {{ \\$${4:category}->${6:name} }}",
+      "            </option>",
+      "        @endforeach",
+      "    </select>",
+      "    @error('${1:category_id}')",
+      "        <span class=\"invalid-feedback\">{{ \\$message }}</span>",
+      "    @enderror",
+      "</div>"
+    ]
+  },
+
+  "SCL Field Date": {
+    "prefix": "scl-field-date",
+    "scope": "blade,html",
+    "description": "Campo input date com label, old(), @error",
+    "body": [
+      "<div class=\"form-group\">",
+      "    <label for=\"${1:date}\" class=\"form-label\">${2:Data} <span class=\"required\">*</span></label>",
+      "    <input type=\"date\" name=\"${1:date}\" id=\"${1:date}\" class=\"form-control @error('${1:date}') is-invalid @enderror\" value=\"{{ old('${1:date}', \\$${3:item}->${1:date} ?? '') }}\" required>",
+      "    @error('${1:date}')",
+      "        <span class=\"invalid-feedback\">{{ \\$message }}</span>",
+      "    @enderror",
+      "</div>"
+    ]
+  },
+
+  "SCL Alert": {
+    "prefix": "scl-alert",
+    "scope": "blade,html",
+    "description": "Alertas flash session('success') e session('error') com botão fechar",
+    "body": [
+      "@if(session('success'))",
+      "    <div class=\"alert alert-success\" id=\"sclAlert\">",
+      "        <span>{{ session('success') }}</span>",
+      "        <button type=\"button\" class=\"alert-close\" onclick=\"sclFecharAlerta(this)\">&times;</button>",
+      "    </div>",
+      "@endif",
+      "",
+      "@if(session('error'))",
+      "    <div class=\"alert alert-danger\" id=\"sclAlertError\">",
+      "        <span>{{ session('error') }}</span>",
+      "        <button type=\"button\" class=\"alert-close\" onclick=\"sclFecharAlerta(this)\">&times;</button>",
+      "    </div>",
+      "@endif"
+    ]
+  },
+
+  "SCL Badge": {
+    "prefix": "scl-badge",
+    "scope": "blade,html",
+    "description": "Badge de status com @if/@elseif/@else para cores diferentes",
+    "body": [
+      "@if(\\$${1:item}->${2:status} === '${3:active}')",
+      "    <span class=\"badge badge-success\">${4:Ativo}</span>",
+      "@elseif(\\$${1:item}->${2:status} === '${5:inactive}')",
+      "    <span class=\"badge badge-danger\">${6:Inativo}</span>",
+      "@else",
+      "    <span class=\"badge badge-secondary\">${7:Indefinido}</span>",
+      "@endif"
+    ]
+  },
+
+  "SCL Can Edit": {
+    "prefix": "scl-can-edit",
+    "scope": "blade,html",
+    "description": "Botão editar protegido com @can('update', $model)",
+    "body": [
+      "@can('update', \\$${1:item})",
+      "    <a href=\"{{ route('${2:items}.edit', \\$${1:item}) }}\" class=\"btn btn-sm btn-secondary\">Editar</a>",
+      "@endcan"
+    ]
+  },
+
+  "SCL Can Delete": {
+    "prefix": "scl-can-delete",
+    "scope": "blade,html",
+    "description": "Form de exclusão protegido com @can('delete', $model) e confirmação JS",
+    "body": [
+      "@can('delete', \\$${1:item})",
+      "    <form action=\"{{ route('${2:items}.destroy', \\$${1:item}) }}\" method=\"POST\" id=\"delete-form-{{ \\$${1:item}->id }}\" style=\"display:inline;\">",
+      "        @csrf",
+      "        @method('DELETE')",
+      "        <button type=\"button\" class=\"btn btn-sm btn-danger\" onclick=\"sclConfirmDelete('delete-form-{{ \\$${1:item}->id }}', '{{ \\$${1:item}->${3:name} }}')\">Excluir</button>",
+      "    </form>",
+      "@endcan"
+    ]
+  },
+
+  "SCL Auth Check": {
+    "prefix": "scl-auth-check",
+    "scope": "blade,html",
+    "description": "Bloco @auth e @guest para exibição condicional",
+    "body": [
+      "@auth",
+      "    ${1:<!-- Conteúdo para usuários autenticados -->}",
+      "    <p>Bem-vindo, {{ Auth::user()->name }}!</p>",
+      "@endauth",
+      "",
+      "@guest",
+      "    ${2:<!-- Conteúdo para visitantes -->}",
+      "    <p>Faça <a href=\"{{ route('login') }}\">login</a> para continuar.</p>",
+      "@endguest"
+    ]
+  },
+
+  "SCL Empty State": {
+    "prefix": "scl-empty-state",
+    "scope": "blade,html",
+    "description": "Linha de tabela com colspan e mensagem 'Nenhum registro encontrado'",
+    "body": [
+      "<tr>",
+      "    <td colspan=\"${1:5}\" class=\"text-center text-muted\">${2:Nenhum registro encontrado.}</td>",
+      "</tr>"
+    ]
+  }
+}

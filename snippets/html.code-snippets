@@ -1,0 +1,26 @@
+{
+  "SCL HTML Base": {
+    "prefix": "scl-html-base",
+    "scope": "html",
+    "description": "Estrutura HTML base com links para assets SCL",
+    "body": [
+      "<!DOCTYPE html>",
+      "<html lang=\"pt-BR\">",
+      "<head>",
+      "    <meta charset=\"UTF-8\">",
+      "    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">",
+      "    <title>${1:Título}</title>",
+      "    <link rel=\"stylesheet\" href=\"css/scl-reset.css\">",
+      "    <link rel=\"stylesheet\" href=\"css/scl-layout.css\">",
+      "    <link rel=\"stylesheet\" href=\"css/scl-components.css\">",
+      "    <link rel=\"stylesheet\" href=\"css/scl-utilities.css\">",
+      "</head>",
+      "<body>",
+      "    ${2:<!-- Conteúdo -->}",
+      "",
+      "    <script src=\"js/scl-main.js\"></script>",
+      "</body>",
+      "</html>"
+    ]
+  }
+}
